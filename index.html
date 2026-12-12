@@ -10,223 +10,498 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b080e;--panel:rgba(25,15,27,.82);--pink:#d9a0c1;--red:#a64d83;--muted:#b6a1b5;--line:rgba(190,126,169,.23);--lav:#b9a2d0;--mono:"DM Mono",monospace;--sans:Manrope,Arial,sans-serif}
+/* НОВАЯ ПАЛИТРА: Агрессивный неон */
+:root{
+  --bg:#0a050a; 
+  --panel:rgba(20, 10, 20, .9); 
+  --pink:#ff3388; 
+  --pink-dim:#b3245e;
+  --red:#ff0055; 
+  --muted:#8a7385; 
+  --line:rgba(255, 51, 136, .2); 
+  --lav:#d9a0c1; 
+  --mono:"DM Mono",monospace; 
+  --sans:Manrope,Arial,sans-serif;
+}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
 body{margin:0;min-height:100svh;color:#fff;background:var(--bg);font-family:var(--sans);overflow-x:hidden}
-button,a{-webkit-tap-highlight-color:transparent}
-button{font:inherit}
-#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.2;pointer-events:none}
-.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 5%,rgba(107,48,91,.30),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(69,39,83,.20),transparent 38%),linear-gradient(180deg,rgba(8,7,11,.2),#08070b 90%)}
-.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.site{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:42px 18px}
-.shell{width:min(100%,520px);position:relative}
-.topline{display:flex;justify-content:space-between;align-items:center;margin:0 4px 15px;color:#8f7c88;font:10px var(--mono);letter-spacing:2px;text-transform:uppercase}
-.signal{display:inline-flex;align-items:center;gap:8px}
-.signal:before{content:"";width:6px;height:6px;border-radius:50%;background:#d99abd;box-shadow:0 0 12px #d99abd;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #d99abd}}
-.profile{position:relative;overflow:hidden;padding:38px clamp(22px,6vw,48px) 28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(35,22,38,.94),rgba(12,9,16,.91) 60%);box-shadow:0 28px 90px #0009,0 0 65px rgba(175,99,151,.10),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(20px)}
-.profile:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);opacity:.85}
-.profile:after{content:"";position:absolute;width:260px;height:260px;right:-150px;top:-160px;border-radius:50%;background:rgba(160,84,137,.16);filter:blur(45px);pointer-events:none}
-.identity{text-align:center;position:relative;z-index:1}
-.avatar-ring{width:126px;height:126px;margin:0 auto 23px;padding:3px;border-radius:50%;background:conic-gradient(from 0deg,#a64d83,#d9c0df,#694568,#d9a0c1,#a64d83);box-shadow:0 0 34px rgba(255,54,95,.28);animation:orbit 9s linear infinite}
-@keyframes orbit{to{filter:hue-rotate(25deg)}}
-.avatar{display:block;width:100%;height:100%;border:4px solid #160f19;border-radius:50%;object-fit:cover;object-position:center 28%;background:#17101b}
-.eyebrow{margin:0 0 10px;color:var(--pink);font:10px var(--mono);letter-spacing:4px;text-transform:uppercase}
-h1{margin:0;font-size:clamp(19px,4.7vw,27px);font-weight:800;letter-spacing:1.5px;overflow-wrap:anywhere;text-shadow:0 0 24px rgba(217,160,193,.22)}
-.handle{margin:11px 0 0;color:#a99ba5;font:11px var(--mono);letter-spacing:2px}
-.rule{height:1px;margin:28px 0 23px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.section-label{display:flex;align-items:center;gap:12px;margin:0 0 13px;color:#8f7c88;font:10px var(--mono);letter-spacing:2px;text-transform:uppercase}
-.section-label:after{content:"";height:1px;flex:1;background:var(--line)}
-.actions{display:grid;gap:10px}
-.action{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:58px;padding:0 18px;border:1px solid rgba(255,255,255,.09);border-radius:12px;color:#f8edf1;background:rgba(255,255,255,.025);text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
-.action:hover,.action:focus-visible{outline:none;transform:translateY(-2px);border-color:rgba(217,160,193,.62);background:rgba(151,83,132,.12);box-shadow:0 8px 30px rgba(175,99,151,.12)}
-.action-main{display:flex;align-items:center;gap:13px;font-size:13px;font-weight:700;letter-spacing:.5px}
-.action-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;color:var(--pink);background:rgba(217,160,193,.10);font:14px var(--mono)}
-.arrow{color:#947c89;font:16px var(--mono);transition:transform .2s}
+button,a{-webkit-tap-highlight-color:transparent; cursor:pointer;}
+button{font:inherit; border:none; background:none; color:inherit;}
+
+/* ===== АНИМАЦИЯ ЗАГРУЗКИ (ТЕРМИНАЛ) ===== */
+#boot-screen{
+  position:fixed; inset:0; z-index:100;
+  background:var(--bg);
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:flex-start;
+  padding:40px;
+  font-family:var(--mono); font-size:14px;
+  color:#ff3388;
+  overflow:hidden;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+#boot-screen.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+#boot-screen .line{white-space:pre-wrap; line-height:1.6; opacity:0; animation:bootLine 0.3s forwards;}
+#boot-screen .line .cursor{display:inline-block; width:8px; height:14px; background:var(--pink); margin-left:2px; animation:blink 0.8s infinite;}
+@keyframes bootLine{to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+#boot-screen .boot-ok{color:#fff;}
+#boot-screen .boot-err{color:var(--red);}
+
+/* Фон */
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.15;pointer-events:none}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 0%, rgba(255, 51, 136, 0.15), transparent 50%), radial-gradient(circle at 100% 100%, rgba(255, 0, 85, 0.1), transparent 40%)}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+/* Основной контент */
+.site{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;}
+.shell{width:100%;max-width:600px;text-align:center;}
+
+/* Шапка */
+.topline{display:flex;justify-content:space-between;width:100%;max-width:800px;margin-bottom:40px;color:var(--muted);font:10px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.signal{display:inline-flex;align-items:center;gap:8px;color:var(--pink)}
+.signal:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3;box-shadow:0 0 2px var(--pink)}}
+
+/* Главный профиль */
+.identity{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;}
+.avatar-box{
+  width:140px; height:140px; 
+  border-radius:50%; 
+  padding:3px; 
+  background:conic-gradient(from 0deg, var(--pink), var(--red), var(--pink));
+  box-shadow:0 0 40px rgba(255, 51, 136, 0.3);
+  animation:spin 10s linear infinite;
+  margin-bottom:20px;
+}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.avatar-box img{
+  width:100%; height:100%; 
+  border-radius:50%; 
+  object-fit:cover; 
+  border:4px solid var(--bg);
+  animation:spin 10s linear infinite reverse;
+}
+.eyebrow{margin:0;color:var(--pink);font:12px var(--mono);letter-spacing:4px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(40px,8vw,64px);font-weight:800;letter-spacing:2px;line-height:1.1;text-shadow:0 0 20px rgba(255, 51, 136, 0.4)}
+.handle{margin:10px 0 30px;color:var(--muted);font:14px var(--mono);letter-spacing:3px;text-transform:uppercase}
+
+/* Кнопки */
+.actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;margin:0 auto}
+.action{
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; padding:16px 20px; 
+  border:1px solid var(--line); border-radius:8px;
+  background:rgba(255, 51, 136, 0.05);
+  color:#fff; font:600 14px var(--sans); letter-spacing:1px;
+  transition:all 0.3s ease;
+}
+.action:hover{
+  background:rgba(255, 51, 136, 0.15);
+  border-color:var(--pink);
+  box-shadow:0 0 20px rgba(255, 51, 136, 0.2);
+  transform:translateY(-2px);
+}
+.action-icon{color:var(--pink);font-size:16px;font-family:var(--mono)}
+.arrow{color:var(--muted);font-family:var(--mono);transition:transform 0.3s}
 .action:hover .arrow{transform:translateX(4px);color:var(--pink)}
-.footer{display:flex;justify-content:space-between;gap:10px;margin-top:22px;color:#766772;font:9px var(--mono);letter-spacing:1.4px;text-transform:uppercase}
-.footer span:last-child{color:#b17d90}
-.modal-backdrop{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;background:rgba(3,2,5,.78);backdrop-filter:blur(12px)}
+
+/* Футер */
+.footer{display:flex;justify-content:space-between;width:100%;max-width:800px;margin-top:60px;color:var(--muted);font:10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;border-top:1px solid var(--line);padding-top:20px}
+.footer span:last-child{color:var(--pink)}
+
+/* Модальные окна */
+.modal-backdrop{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:rgba(5, 2, 5, 0.9);backdrop-filter:blur(10px)}
 .modal-backdrop.open{display:grid;animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.modal{width:min(100%,440px);max-height:min(82svh,680px);overflow:auto;border:1px solid rgba(190,126,169,.36);border-radius:18px;padding:23px;background:linear-gradient(145deg,#19111b,#0b090e);box-shadow:0 25px 100px #000c,0 0 45px rgba(160,84,137,.16);animation:rise .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line);color:var(--pink);font:12px var(--mono);letter-spacing:2px}
-.close{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:transparent;color:var(--pink);cursor:pointer}
-.close:hover{background:rgba(190,126,169,.12)}
-.data-row{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.data-label{display:block;margin-bottom:6px;color:var(--pink);font:10px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
-.data-value{font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.decrypt{display:block;width:100%;padding:14px;border:0;border-radius:9px;background:var(--pink);color:#160b10;font:700 12px var(--mono);letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 24px rgba(190,126,169,.23);transition:.2s}
-.decrypt:hover{transform:translateY(-2px);background:#ead4e7}
-.denied{display:none;padding:22px 10px;text-align:center;color:#d18bb5;font-weight:800;line-height:1.7;text-shadow:0 0 16px #a64d83}
-.status{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:13px;border-top:1px dashed var(--line);color:#967e8a;font:9px var(--mono);letter-spacing:1px}
-.game-card{padding:16px;margin:12px 0;border:1px solid rgba(190,126,169,.17);border-radius:11px;background:rgba(255,255,255,.025)}
-.game-kicker{margin-bottom:9px;color:var(--pink);font:10px var(--mono);letter-spacing:1.5px}
-.game-value{font-size:14px;font-weight:800;overflow-wrap:anywhere}
-.game-value span{color:var(--pink)}
-.game-link{display:inline-block;margin-top:12px;color:var(--pink);font:10px var(--mono);letter-spacing:1px;text-decoration:none}
-.game-link:hover{color:white}
-.game-note{margin-top:9px;color:#9e909a;font-size:11px;line-height:1.6}
-.game-foot{margin-top:15px;color:#816d79;font:9px var(--mono);letter-spacing:1px}
-.reveal{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:radial-gradient(circle,#28152b,#07050a 72%);padding:20px}
-.reveal.show{display:grid}
-.reveal-frame{position:relative;width:min(78vw,420px);height:min(78svh,570px);border:1px solid rgba(190,126,169,.58);box-shadow:0 0 70px rgba(154,75,132,.22);overflow:hidden;animation:revealIn .8s cubic-bezier(.16,1,.3,1)}
-@keyframes revealIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
-.reveal-frame img:first-child,.reveal-frame video:first-child{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.78) contrast(1.15)}
-.reveal-frame img:nth-child(2){position:absolute;width:30%;right:10%;bottom:20%;border:1px solid #f36;opacity:0;animation:grin .7s 1s forwards}
-@keyframes grin{to{opacity:1}}
-.scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,rgba(186,112,166,.08) 4px);pointer-events:none}
-.reveal-caption{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#e0c3dc;font:10px var(--mono);letter-spacing:5px}
+.modal{
+  width:min(100%,460px); max-height:85svh; overflow:auto;
+  border:1px solid var(--pink); border-radius:12px; padding:30px;
+  background:var(--bg);
+  box-shadow:0 0 50px rgba(255, 51, 136, 0.15);
+  animation:rise .3s cubic-bezier(.2,.8,.2,1);
+  position:relative;
+}
+@keyframes rise{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line);color:var(--pink);font:600 14px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.close{color:var(--muted);font-size:14px;font-family:var(--mono);transition:color 0.2s}
+.close:hover{color:var(--pink)}
 
-.terminal-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.terminal-pop{position:absolute;max-width:min(330px,72vw);padding:11px 14px;border:1px solid rgba(190,126,169,.2);border-radius:8px;background:rgba(12,8,16,.68);color:rgba(205,166,205,.74);font:10px/1.65 var(--mono);letter-spacing:.3px;box-shadow:0 8px 35px #0008;text-shadow:0 0 9px rgba(190,126,169,.25);animation:terminalIn .35s ease,terminalOut .7s ease 4.2s forwards;backdrop-filter:blur(5px)}
-.terminal-pop strong{color:#d9a0c1;font-weight:500}
-@keyframes terminalIn{from{opacity:0;transform:translateY(8px) skewX(-2deg)}to{opacity:1;transform:none}}
-@keyframes terminalOut{to{opacity:0;transform:translateY(-8px);filter:blur(3px)}}
-.eyes-jumpscare{position:fixed;z-index:4;left:50%;top:50%;width:min(270px,68vw);opacity:0;transform:translate(-50%,-50%) scale(.75);pointer-events:none;filter:drop-shadow(0 0 26px rgba(205,91,157,.55))}
-.eyes-jumpscare.show{animation:eyesFlash 1.15s ease forwards}
-.eyes-jumpscare img{display:block;width:100%;height:auto;max-height:42vh;object-fit:contain;mix-blend-mode:screen}
-@keyframes eyesFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}15%{opacity:.95;transform:translate(-50%,-50%) scale(1.02)}38%{opacity:.82;transform:translate(-50%,-50%) scale(1)}70%{opacity:.55}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08);filter:blur(5px)}}
-.game-profile-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
-.game-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:13px;object-fit:cover;border:1px solid rgba(190,126,169,.5);box-shadow:0 0 20px rgba(175,99,151,.15)}
-.game-card{position:relative}
-.game-card:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:2px;background:linear-gradient(transparent,#b98bad,transparent);opacity:.8}
-.game-profile-title{font-size:13px;font-weight:800;letter-spacing:.6px}
-.game-profile-sub{margin-top:5px;color:#a994aa;font:9px var(--mono);letter-spacing:1px}
-.action:active{transform:scale(.985)}
-@media(prefers-reduced-motion:reduce){.terminal-pop,.eyes-jumpscare.show{animation:none;display:none}}
-@media(max-width:480px){.site{padding:22px 14px}.profile{padding:30px 20px 23px;border-radius:19px}.avatar-ring{width:108px;height:108px}.footer{font-size:8px;letter-spacing:1px}.modal{padding:19px}.topline{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* Игровые карточки в модалке */
+.game-card{padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:15px}
+.game-card:last-child{border-bottom:none}
+.game-profile-head{display:flex;align-items:center;gap:15px}
+.game-avatar{
+  width:50px; height:50px; 
+  border-radius:8px; 
+  object-fit:cover; 
+  border:1px solid var(--pink); 
+  filter:grayscale(30%);
+  background: #000; 
+}
+.game-profile-title{font-size:16px;font-weight:800;letter-spacing:1px;color:#fff}
+.game-profile-sub{margin-top:4px;color:var(--pink);font:10px var(--mono);letter-spacing:1px}
+.game-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 20px; border:1px solid var(--pink); border-radius:8px;
+  background:rgba(255, 51, 136, 0.1); color:var(--pink);
+  font:700 13px var(--mono); letter-spacing:2px; text-decoration:none;
+  transition:all 0.3s; width:100%;
+}
+.game-btn:hover{background:var(--pink); color:#000; box-shadow:0 0 20px rgba(255, 51, 136, 0.4)}
+.game-foot{margin-top:20px;color:var(--muted);font:10px var(--mono);letter-spacing:1px;text-align:center}
 
-.game-showcase{position:relative;z-index:2;margin:56px auto 30px;width:min(1100px,92%);padding:30px 0}
-.section-kicker{font:10px var(--mono);letter-spacing:2.5px;color:#b98bad}
-.section-title{margin:10px 0;font-size:clamp(25px,4vw,40px);letter-spacing:2px;color:#ead7e8}
-.section-title span{color:#c28ab5}
-.section-note{color:#b6a1b5;font-size:13px;margin:0 0 22px}
-.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.showcase-card{position:relative;overflow:hidden;margin:0;min-height:180px;border:1px solid rgba(190,126,169,.28);border-radius:13px;background:linear-gradient(145deg,#24172c,#0d0912);box-shadow:0 12px 36px #0007,0 0 22px rgba(175,99,151,.08)}
-.showcase-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(8,5,12,.88));pointer-events:none}
-.showcase-card img{display:block;width:100%;height:100%;min-height:230px;object-fit:cover;transition:transform .65s ease,filter .65s ease;filter:saturate(.88) contrast(1.04)}
-.showcase-card:hover img{transform:scale(1.025);filter:saturate(1.04) contrast(1.07)}
-.showcase-card figcaption{position:absolute;z-index:1;left:16px;right:16px;bottom:13px;display:flex;align-items:end;justify-content:space-between;gap:12px;color:#f0e2ef}
-.showcase-card figcaption span{font:9px var(--mono);letter-spacing:1.6px;color:#d4a9cc}
-.showcase-card figcaption strong{font-size:13px;text-align:right}
-.showcase-card.wide{grid-column:span 2}
-.showcase-card.wide img{max-height:390px}
-.showcase-card.steam-shot{grid-column:span 2}
-.showcase-card.steam-shot img{max-height:430px;object-position:center 25%}
-@media(max-width:640px){.showcase-grid{grid-template-columns:1fr}.showcase-card.wide,.showcase-card.steam-shot{grid-column:span 1}.showcase-card img{min-height:190px}.showcase-card.wide img,.showcase-card.steam-shot img{max-height:260px}}
+/* Страница профиля MLBB (Оверлей) */
+.mlbb-page{
+  position:fixed; inset:0; z-index:30; display:none;
+  background-color:var(--bg);
+  background-image: url('https://images.contentstack.io/v3/assets/blt7ba3a3e4b6c1d4d9/blt4b2a7b3e1e4f4b2d/5f4d4e4e4e4e4e4e4e4e4e4e/mobile-legends-bang-bang-wallpaper.jpg');
+  background-size: cover; background-position: center; background-attachment: fixed;
+  overflow-y: auto;
+}
+.mlbb-page.open{display:block; animation:fade .3s ease}
+.mlbb-page-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,5,10,0.8) 0%, rgba(10,5,10,0.95) 100%);pointer-events:none}
+.mlbb-page-content{position:relative; z-index:1; max-width:800px; margin:0 auto; padding:40px 20px 60px;}
+.mlbb-page-close{position:fixed; top:20px; right:20px; z-index:2; padding:10px 15px; background:rgba(0,0,0,0.6); border:1px solid var(--pink); border-radius:8px; color:var(--pink); font:600 12px var(--mono); cursor:pointer; transition:all 0.2s}
+.mlbb-page-close:hover{background:var(--pink); color:#000}
 
-.mlbb-profile{grid-column:span 2;display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:22px;padding:24px;min-height:290px;align-items:center;background:radial-gradient(circle at 18% 20%,rgba(119,74,148,.24),transparent 42%),linear-gradient(135deg,rgba(26,19,43,.96),rgba(10,9,20,.96));}
-.mlbb-profile-left{display:flex;align-items:center;gap:16px;min-width:0}
-.mlbb-avatar{width:88px;height:88px;flex:0 0 88px;border-radius:22px;object-fit:cover;border:1px solid rgba(220,176,224,.55);box-shadow:0 0 26px rgba(177,115,190,.25)}
-.mlbb-name{font-size:clamp(20px,3vw,29px);font-weight:800;letter-spacing:.3px;color:#f4e9f4}
-.mlbb-id{margin-top:7px;color:#c3a9c8;font:11px var(--mono);letter-spacing:.5px}
-.mlbb-clan{margin-top:10px;color:#d9b8d9;font-size:12px;letter-spacing:1.5px}
-.mlbb-years{margin-top:6px;color:#9888a7;font-size:11px}
-.mlbb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
-.mlbb-stat{padding:12px 9px;border:1px solid rgba(190,126,169,.2);border-radius:11px;background:rgba(255,255,255,.035)}
-.mlbb-stat b{display:block;color:#f0d9ef;font-size:18px}
-.mlbb-stat span{display:block;margin-top:4px;color:#a994aa;font:9px var(--mono);letter-spacing:.8px}
-.mlbb-ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mlbb-rank{padding:13px 8px;text-align:center;border:1px solid rgba(190,126,169,.18);border-radius:12px;background:linear-gradient(145deg,rgba(99,66,119,.24),rgba(17,14,27,.65))}
-.mlbb-rank .emblem{font-size:25px;filter:drop-shadow(0 0 9px rgba(210,160,220,.3))}
-.mlbb-rank b{display:block;margin-top:7px;font-size:11px;color:#ead8ed}
-.mlbb-rank small{display:block;margin-top:4px;color:#a994aa;font-size:9px}
-.hero-stats{grid-column:span 2;padding:22px;background:linear-gradient(145deg,rgba(29,20,39,.96),rgba(11,9,18,.96))}
-.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.hero-card{overflow:hidden;position:relative;min-height:170px;border:1px solid rgba(190,126,169,.24);border-radius:13px;background:linear-gradient(150deg,#282039,#100d19);box-shadow:0 8px 24px #0005}
-.hero-card img{display:block;width:100%;height:118px;object-fit:cover;object-position:center 25%;filter:saturate(.88)}
-.hero-card .hero-meta{padding:10px 11px 12px}
-.hero-card strong{display:block;color:#f0e2ef;font-size:13px}
-.hero-card span{display:block;margin-top:5px;color:#b9a2c2;font:9px var(--mono);letter-spacing:.5px}
-.hero-card .hero-power{position:absolute;top:9px;right:9px;padding:5px 7px;border-radius:7px;background:rgba(12,9,20,.78);border:1px solid rgba(214,170,215,.3);color:#f3d9ee;font:10px var(--mono)}
-.showcase-card .image-overlay{display:none}
-@media(max-width:680px){.mlbb-profile{grid-template-columns:1fr;padding:18px}.mlbb-ranks{grid-template-columns:repeat(3,1fr)}.hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mlbb-profile,.hero-stats{grid-column:span 1}}
+/* MLBB Контент */
+.mlbb-header{text-align:center; margin-bottom:40px}
+.mlbb-id-only{font-size:clamp(30px, 6vw, 50px); font-weight:800; color:#fff; font-family:var(--mono); letter-spacing:2px; text-shadow:0 0 20px rgba(255,51,136,0.5)}
+.mlbb-label{color:var(--pink); font:12px var(--mono); letter-spacing:4px; text-transform:uppercase; margin-bottom:10px; display:block}
+
+/* Скины */
+.skins-section{margin-bottom:40px}
+.skins-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:15px}
+.skin-card{position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:rgba(20,10,20,0.8); transition:border-color 0.3s}
+.skin-card:hover{border-color:var(--pink)}
+.skin-card img{width:100%; height:100px; object-fit:cover; display:block; filter:contrast(1.1)}
+.skin-card span{display:block; padding:8px; font:10px var(--mono); text-align:center; color:#fff; background:rgba(0,0,0,0.6)}
+
+/* Статистика MLBB */
+.stats-section{background:rgba(15, 8, 15, 0.9); border:1px solid var(--line); border-radius:12px; padding:25px; backdrop-filter:blur(5px)}
+.stats-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; text-align:center}
+.stat-item b{display:block; font-size:clamp(24px, 5vw, 36px); color:var(--pink); font-family:var(--mono); text-shadow:0 0 15px rgba(255,51,136,0.3)}
+.stat-item span{display:block; margin-top:8px; color:var(--muted); font:10px var(--mono); letter-spacing:1px; text-transform:uppercase}
+.stats-footer{display:flex; justify-content:space-between; margin-top:30px; padding-top:20px; border-top:1px solid var(--line); color:#fff; font:12px var(--mono)}
+.stats-footer div span{color:var(--muted); display:block; margin-bottom:5px; font-size:10px}
+
+/* Глючный ранг */
+#glitchRank {
+  animation: glitch-text 0.3s infinite alternate;
+}
+@keyframes glitch-text {
+  0% { opacity: 0.8; transform: translateX(0); }
+  100% { opacity: 1; transform: translateX(1px); }
+}
+
+/* Копирование ID */
+.copy-hint {
+  font-size: 18px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.mlbb-id-only:hover .copy-hint {
+  opacity: 1;
+}
+.mlbb-id-only:active {
+  transform: scale(0.98);
+}
+
+/* Адаптивность для страницы MLBB */
+@media(max-width:600px){
+  .mlbb-page-content{padding:30px 15px 40px}
+  .skins-grid{grid-template-columns:repeat(2, 1fr)}
+  .stats-grid{grid-template-columns:1fr; gap:15px}
+  .stats-footer{flex-direction:column; gap:15px; text-align:center}
+  .stats-extra {grid-template-columns:1fr !important;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .terminal-pop,.eyes-jumpscare.show{animation:none;display:none}
+  .avatar-box, .avatar-box img{animation:none;}
+  #boot-screen{display:none!important;}
+}
 </style>
 </head>
 <body>
-<canvas id="matrix" aria-hidden="true"></canvas><div class="ambient"></div><div class="noise"></div>
-<div class="terminal-layer" id="terminalLayer" aria-hidden="true"></div>
-<div class="eyes-jumpscare" id="eyesJumpscare" aria-hidden="true"><img src="assets/character-expression.jpg" alt=""></div>
-<main class="site">
-  <div class="shell">
-    <div class="topline"><span>PERSONAL TERMINAL // 01</span><span class="signal">SYSTEM ONLINE</span></div>
-    <section class="profile" aria-label="Профиль VOID LINK">
-      <div class="identity">
-        <div class="avatar-ring"><video class="avatar" src="assets/telegram-avatar.mp4" poster="assets/telegram-avatar.jpg" autoplay muted loop playsinline aria-label="Анимированная аватарка профиля"></video></div>
-        <p class="eyebrow">WELCOME TO THE QUIET VOID</p>
-        <h1>𝗵𝘁𝘁𝗽𝘀://𝘃𝗼𝗶𝗱_𝗹𝗶𝗻𝗸/𝗜𝗻𝗱𝗲𝘅.𝗵𝘁𝗺𝗹</h1>
-        <p class="handle">СИСТЕМА АКТИВНА <span aria-hidden="true">·</span> ДОСТУП ОТКРЫТ</p>
-      </div>
-      <div class="rule"></div>
-      <p class="section-label">Навигация</p>
-      <div class="actions">
-        <button class="action" id="btnDm" type="button"><span class="action-main"><span class="action-icon">↗</span>НАПИСАТЬ В ЛС</span><span class="arrow">→</span></button>
-        <button class="action" id="btnBio" type="button"><span class="action-main"><span class="action-icon">⌁</span>МОЯ БИОГРАФИЯ</span><span class="arrow">→</span></button>
-        <button class="action" id="btnGames" type="button"><span class="action-main"><span class="action-icon">⌘</span>ИГРОВЫЕ ПРОФИЛИ</span><span class="arrow">→</span></button>
-      </div>
-      <div class="footer"><span>VOID LINK © 2026</span><span>SOFT GLITCH / DARK MOOD</span></div>
-    </section>
-  </div>
 
-<section class="game-showcase" id="game-showcase">
-  <div class="section-kicker">PLAYER ARCHIVE // 05 FRAGMENTS</div>
-  <h2 class="section-title">GAME <span>IDENTITY</span></h2>
-  <p class="section-note">Мои игровые миры. Без лишнего шума — только профиль, коллекция и следы в игре.</p>
-  <div class="showcase-grid">
-    <figure class="showcase-card wide"><img src="assets/mlbb-favorite-heroes.jpg" alt="Mobile Legends — любимые герои"><figcaption><span>MLBB / 01</span><strong>Любимые герои</strong></figcaption></figure>
-    <figure class="showcase-card"><img src="assets/mlbb-skin-collection.jpg" alt="Mobile Legends — коллекция обликов"><figcaption><span>MLBB / 02</span><strong>Коллекция</strong></figcaption></figure>
-    <div class="showcase-card hero-stats"><div class="section-kicker">MLBB // HERO RECORD</div><h3 class="section-title" style="font-size:22px;margin:8px 0 17px">FAVOURITE <span>HEROES</span></h3><div class="hero-grid">
-<article class="hero-card"><img src="https://github.com/Lara3924/Lara_Image/raw/main/Angela%20-%20Hero551.png" alt="Angela"><span class="hero-power">2359</span><div class="hero-meta"><strong>Ангела</strong><span>282 MATCHES · 56.0% WR</span></div></article>
-<article class="hero-card"><img src="https://akmweb.youngjoygame.com/web/madmin/image/7eb35b7780eaa94993aaada931b28adb.png?w=150-150-0d1318" alt="Julian"><span class="hero-power">3188</span><div class="hero-meta"><strong>Джулиан</strong><span>282 MATCHES · 53.5% WR</span></div></article>
-<article class="hero-card"><img src="https://github.com/Lara3924/Lara_Image/raw/main/Johnson%20-%20Hero321.png" alt="Johnson"><span class="hero-power">3121</span><div class="hero-meta"><strong>Джонсон</strong><span>246 MATCHES · 53.7% WR</span></div></article>
-<article class="hero-card"><img src="https://github.com/Lara3924/Lara_Image/raw/main/Moskov%20-%20Hero311.png" alt="Moskov"><span class="hero-power">1837</span><div class="hero-meta"><strong>Москов</strong><span>233 MATCHES · 51.9% WR</span></div></article>
-<article class="hero-card"><img src="https://github.com/Lara3924/Lara_Image/raw/main/Karina%20-%20Hero081.png" alt="Karina"><span class="hero-power">2408</span><div class="hero-meta"><strong>Карина</strong><span>169 MATCHES · 49.1% WR</span></div></article>
-<article class="hero-card"><img src="https://github.com/Lara3924/Lara_Image/raw/main/Benedetta%20-%20Hero971.png" alt="Benedetta"><span class="hero-power">2359</span><div class="hero-meta"><strong>Бенедетта</strong><span>131 MATCHES · 42.7% WR</span></div></article>
-</div></div>
-    <section class="showcase-card mlbb-profile" aria-label="Оформленный профиль Mobile Legends">
-<div><div class="section-kicker">MOBILE LEGENDS // PLAYER CARD</div><div class="mlbb-profile-left" style="margin-top:17px"><img class="mlbb-avatar" src="assets/mlbb-avatar.jpg" alt="Игровая аватарка"><div><div class="mlbb-name">лягушка</div><div class="mlbb-id">ID 633032520 · SERVER 6302</div><div class="mlbb-clan">♡ ANARHIYA</div><div class="mlbb-years">✦ 7 ЛЕТ ВМЕСТЕ</div></div></div>
-<div class="mlbb-stats"><div class="mlbb-stat"><b>467.4k</b><span>ПОСЕТИТЕЛИ</span></div><div class="mlbb-stat"><b>1556</b><span>ПОДАРКИ</span></div><div class="mlbb-stat"><b>6869</b><span>ЛАЙКИ</span></div></div></div>
-<div><div class="section-kicker" style="margin-bottom:12px">RANKS & ACHIEVEMENTS</div><div class="mlbb-ranks"><div class="mlbb-rank"><div class="emblem">♛</div><b>Текущий ранг</b><small>Мифический</small></div><div class="mlbb-rank"><div class="emblem">✦</div><b>Высший ранг</b><small>50 звёзд</small></div><div class="mlbb-rank"><div class="emblem">✧</div><b>Медаль</b><small>Слава</small></div><div class="mlbb-rank"><div class="emblem">♕</div><b>Король</b><small>Преснодней</small></div><div class="mlbb-rank"><div class="emblem">◇</div><b>Чемпион</b><small>MRO</small></div><div class="mlbb-rank"><div class="emblem">✺</div><b>Коллекционер</b><small>Гуру I</small></div></div></div>
-</section>
-    <figure class="showcase-card steam-shot"><img src="assets/steam-profile.jpg" alt="Steam — профиль Index.html"><figcaption><span>STEAM / 05</span><strong>Steam profile</strong></figcaption></figure>
-  </div>
-</section>
-</main>
-
-<div class="modal-backdrop" id="bioBackdrop">
-  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="bioTitle">
-    <div class="modal-head"><span id="bioTitle">СЕКРЕТНЫЙ ФАЙЛ</span><button class="close" type="button" data-close="bioBackdrop">[ X ]</button></div>
-    <button class="decrypt" id="decryptBtn" type="button">РАСШИФРОВАТЬ ДАННЫЕ</button>
-    <div class="denied" id="denied">⚠ ДОСТУП ЗАПРЕЩЁН ⚠<br><small>ОШИБКА СИСТЕМЫ</small></div>
-    <div class="status"><span id="bioStatus">СИСТЕМА: ЗАЩИЩЕНА</span><span>БЕЗОПАСНАЯ ЛИНИЯ</span></div>
-  </section>
+<!-- ===== ЭКРАН ЗАГРУЗКИ (ТЕРМИНАЛ) ===== -->
+<div id="boot-screen" aria-hidden="true">
+  <div id="boot-lines"></div>
 </div>
 
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="ambient"></div>
+<div class="noise"></div>
+<div class="terminal-layer" id="terminalLayer" aria-hidden="true"></div>
+<div class="eyes-jumpscare" id="eyesJumpscare" aria-hidden="true"><img src="assets/character-expression.jpg" alt=""></div>
+
+<main class="site">
+  <div class="shell">
+    <div class="topline">
+      <span>PERSONAL TERMINAL // 01</span>
+      <span class="signal">SYSTEM ONLINE</span>
+    </div>
+
+    <section class="profile" aria-label="Профиль VOID LINK">
+      <div class="identity">
+        <div class="avatar-box">
+          <!-- АВАТАРКА НА ГЛАВНОМ ЭКРАНЕ -->
+          <img src="assets/main-avatar.jpg" alt="Аватарка профиля">
+        </div>
+        <p class="eyebrow">WELCOME TO MY WORLD</p>
+        <h1>VOID LINK</h1>
+        <p class="handle">СИСТЕМА АКТИВНА · ДОСТУП ОТКРЫТ</p>
+      </div>
+
+      <div class="actions">
+        <button class="action" id="btnDm" type="button">
+          <span class="action-icon">✉</span> НАПИСАТЬ В ЛС <span class="arrow">↗</span>
+        </button>
+        <button class="action" id="btnGames" type="button">
+          <span class="action-icon">⌘</span> ИГРОВЫЕ ПРОФИЛИ <span class="arrow">↗</span>
+        </button>
+        <button class="action" id="btnDownload" type="button">
+          <span class="action-icon">⤓</span> СКАЧАТЬ Indexeye.exe <span class="arrow">↗</span>
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Модальное окно: Игровые профили -->
 <div class="modal-backdrop" id="gamesBackdrop">
   <section class="modal" role="dialog" aria-modal="true" aria-labelledby="gamesTitle">
     <div class="modal-head"><span id="gamesTitle">GAMING IDENTITIES</span><button class="close" type="button" data-close="gamesBackdrop">[ X ]</button></div>
-    <div class="game-card"><div class="game-profile-head"><img class="game-avatar" src="assets/telegram-avatar.jpg" alt="Аватар профиля Steam"><div><div class="game-profile-title">STEAM</div><div class="game-profile-sub">CONNECTED PROFILE</div></div></div><div class="game-value">76561199773129230</div><a class="game-link" href="https://steamcommunity.com/profiles/76561199773129230/" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ STEAM ПРОФИЛЬ ↗</a></div>
-    <div class="game-card"><div class="game-profile-head"><img class="game-avatar" src="assets/telegram-avatar.jpg" alt="Аватар профиля Mobile Legends"><div><div class="game-profile-title">MOBILE LEGENDS</div><div class="game-profile-sub">BANG BANG // PLAYER CARD</div></div></div><div class="game-value">ID 633032520 <span>//</span> SERVER 6302</div><div class="game-note">Аватар оформлен в стиле твоего сайта. Чтобы поставить именно игровую фотографию из MLBB, пришли скриншот профиля.</div></div>
+    
+    <!-- Steam -->
+    <div class="game-card">
+      <div class="game-profile-head">
+        <!-- ИКОНКА STEAM (замените путь на свой) -->
+        <img class="game-avatar" src="assets/steam-icon.png" alt="Иконка Steam">
+        <div><div class="game-profile-title">STEAM</div><div class="game-profile-sub">CONNECTED PROFILE</div></div>
+      </div>
+      <a class="game-btn" href="https://steamcommunity.com/profiles/76561199773129230/" target="_blank" rel="noopener noreferrer">Я В STEAM ↗</a>
+    </div>
+
+    <!-- Mobile Legends -->
+    <div class="game-card">
+      <div class="game-profile-head">
+        <!-- ИКОНКА MLBB (замените путь на свой) -->
+        <img class="game-avatar" src="assets/mlbb-icon.png" alt="Иконка Mobile Legends">
+        <div><div class="game-profile-title">MOBILE LEGENDS</div><div class="game-profile-sub">BANG BANG // PLAYER CARD</div></div>
+      </div>
+      <button class="game-btn" id="btnMlbbPage" type="button">Я В MLBB ↗</button>
+    </div>
+    
     <div class="game-foot">LIVE API STATUS: NOT CONFIGURED</div>
   </section>
 </div>
 
-<div class="reveal" id="reveal" aria-hidden="true">
-  <div class="reveal-frame"><video src="assets/telegram-avatar.mp4" poster="assets/telegram-avatar.jpg" autoplay muted loop playsinline aria-label="Анимированный портрет"></video><img src="assets/character-expression.jpg" alt=""><div class="scan"></div><div class="reveal-caption">LOOK AT ME</div></div>
+<!-- СТРАНИЦА ПРОФИЛЯ MLBB -->
+<div class="mlbb-page" id="mlbbPage">
+  <div class="mlbb-page-overlay"></div>
+  <button class="mlbb-page-close" id="closeMlbbPage">[ НАЗАД ]</button>
+  
+  <div class="mlbb-page-content">
+    <!-- Шапка с аватаркой и ID -->
+    <header class="mlbb-header" style="display:flex; flex-direction:column; align-items:center; gap:15px;">
+      <img src="assets/main-avatar.jpg" alt="Аватарка профиля MLBB" style="width:100px; height:100px; border-radius:50%; border:2px solid var(--pink); object-fit:cover; box-shadow:0 0 25px rgba(255,51,136,0.4);">
+      <div style="text-align:center;">
+        <span class="mlbb-label">PLAYER ID</span>
+        <div class="mlbb-id-only" id="mlbbId" style="cursor:pointer; font-size:clamp(24px, 5vw, 40px);" title="Нажмите, чтобы скопировать ID">
+          633032520 <span class="copy-hint" id="copyHint">📋</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Скины (в порядке профиля + дополнительные) -->
+    <section class="skins-section">
+      <div class="section-kicker" style="text-align:left; margin-bottom:20px">COLLECTION // SKINS</div>
+      <div class="skins-grid">
+        <!-- Первый скин — тот самый демон -->
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-demon.jpg" alt="Скин DEMON">
+          <span>DEMON</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин LEGEND">
+          <span>LEGEND</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин EPIC">
+          <span>EPIC</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин SPECIAL">
+          <span>SPECIAL</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин ALL-STAR">
+          <span>ALL-STAR</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин MYTHIC">
+          <span>MYTHIC</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин HERO">
+          <span>HERO</span>
+        </div>
+        <div class="skin-card">
+          <img src="assets/mlbb-skin-collection.jpg" alt="Скин ELITE">
+          <span>ELITE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats-section">
+      <div class="section-kicker" style="text-align:left; margin-bottom:20px">STATISTICS</div>
+      
+      <!-- Глючный ранг -->
+      <div class="stats-footer" style="margin-top:20px; padding-top:15px; border-top:1px solid var(--line);">
+        <div>
+          <span>ТЕКУЩИЙ РАНГ</span>
+          <span id="glitchRank" style="font-family:var(--mono); color:var(--red); font-size:14px; letter-spacing:1px;"></span>
+        </div>
+        <div>
+          <span>ВЫСШИЙ РАНГ</span>
+          50 звёзд
+        </div>
+      </div>
+
+      <!-- Коллекционер-гуру 1 -->
+      <div class="stats-extra" style="margin-top:25px; display:grid; grid-template-columns:1fr; gap:15px;">
+        <div class="info-block" style="padding:20px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+          <span style="display:block; color:var(--muted); font:10px var(--mono); margin-bottom:5px;">КОЛЛЕКЦИОНЕР-ГУРУ 1</span>
+          <b style="font-size:28px; color:#fff;">150435</b>
+          <span style="display:block; color:var(--muted); font:10px var(--mono); margin-top:5px;">/ 160000 очков</span>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:15px; color:var(--muted); font:10px var(--mono);">
+            <span>Скины: 450/1172</span>
+            <span>Значки: 111/391</span>
+            <span>Фоны: 399/1629</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Любимые герои -->
+      <div class="heroes-section" style="margin-top:25px;">
+        <div class="section-kicker" style="text-align:left; margin-bottom:15px; font-size:10px;">ЛЮБИМЫЕ ГЕРОИ</div>
+        <div class="heroes-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:10px;">
+          <div class="hero-card" style="text-align:center; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+            <div style="font-weight:800; color:var(--pink); font-size:14px;">Анджела</div>
+            <div style="font-size:11px; color:#fff;">2359 / 282 / 56.0%</div>
+          </div>
+          <div class="hero-card" style="text-align:center; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+            <div style="font-weight:800; color:var(--pink); font-size:14px;">Джулиан</div>
+            <div style="font-size:11px; color:#fff;">3188 / 282 / 53.5%</div>
+          </div>
+          <div class="hero-card" style="text-align:center; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+            <div style="font-weight:800; color:var(--pink); font-size:14px;">Джонсон</div>
+            <div style="font-size:11px; color:#fff;">3121 / 246 / 53.7%</div>
+          </div>
+          <div class="hero-card" style="text-align:center; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+            <div style="font-weight:800; color:var(--pink); font-size:14px;">Москович</div>
+            <div style="font-size:11px; color:#fff;">1837</div>
+          </div>
+          <div class="hero-card" style="text-align:center; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+            <div style="font-weight:800; color:var(--pink); font-size:14px;">Карина</div>
+            <div style="font-size:11px; color:#fff;">2408</div>
+          </div>
+          <div class="hero-card" style="text-align:center; padding:10px; border:1px solid var(--line); border-radius:8px; background:rgba(255,51,136,0.02);">
+            <div style="font-weight:800; color:var(--pink); font-size:14px;">Бенедетта</div>
+            <div style="font-size:11px; color:#fff;">2359</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <script>
 (() => {
   'use strict';
+
+  // ===== АНИМАЦИЯ ЗАГРУЗКИ (ТЕРМИНАЛ) =====
+  const bootScreen = document.getElementById('boot-screen');
+  const bootLines = document.getElementById('boot-lines');
+
+  const bootSequence = [
+    { text: 'root@void:~$ ./launch --site "VOID LINK"', cls: '' },
+    { text: '  [ OK ] Инициализация ядра системы...', cls: 'boot-ok' },
+    { text: '  [ OK ] Загрузка модуля matrix_display...', cls: 'boot-ok' },
+    { text: '  [ OK ] Проверка целостности данных...', cls: 'boot-ok' },
+    { text: '  [ OK ] Подключение к безопасной линии...', cls: 'boot-ok' },
+    { text: '  [ ! ] Обнаружен скрытый сигнал...', cls: 'boot-err' },
+    { text: '  [ OK ] Дешифровка завершена.', cls: 'boot-ok' },
+    { text: '  [ OK ] Запуск интерфейса VOID LINK...', cls: 'boot-ok' },
+    { text: 'root@void:~$ _', cls: '' },
+  ];
+
+  let bootIndex = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeLine(lineObj, callback) {
+    const lineEl = document.createElement('div');
+    lineEl.className = 'line' + (lineObj.cls ? ' ' + lineObj.cls : '');
+    bootLines.appendChild(lineEl);
+
+    if (reducedMotion) {
+      lineEl.textContent = lineObj.text;
+      lineEl.style.opacity = 1;
+      callback();
+      return;
+    }
+
+    let charIndex = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    lineEl.appendChild(cursor);
+
+    function typeChar() {
+      if (charIndex < lineObj.text.length) {
+        cursor.insertAdjacentText('beforebegin', lineObj.text[charIndex]);
+        charIndex++;
+        setTimeout(typeChar, 18 + Math.random() * 25);
+      } else {
+        cursor.remove();
+        callback();
+      }
+    }
+    typeChar();
+  }
+
+  function runBootSequence() {
+    if (bootIndex >= bootSequence.length) {
+      setTimeout(() => {
+        bootScreen.classList.add('hidden');
+      }, 500);
+      return;
+    }
+
+    typeLine(bootSequence[bootIndex], () => {
+      bootIndex++;
+      setTimeout(runBootSequence, 120 + Math.random() * 180);
+    });
+  }
+
+  if (document.readyState === 'complete') {
+    runBootSequence();
+  } else {
+    window.addEventListener('load', runBootSequence);
+  }
+
+  // ===== МАТРИЦА =====
   const canvas = document.getElementById('matrix');
   const ctx = canvas.getContext('2d');
   const chars = '01アイウエオカキクケコサシスセソ';
   let drops = [], width = 0, height = 0, last = 0;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function resize(){
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = innerWidth; height = innerHeight;
@@ -234,12 +509,13 @@ h1{margin:0;font-size:clamp(19px,4.7vw,27px);font-weight:800;letter-spacing:1.5p
     ctx.setTransform(dpr,0,0,dpr,0,0);
     drops = Array.from({length:Math.ceil(width/19)},()=>Math.random()*-40);
   }
+
   function draw(t){
     if (!reduced && t-last>65) {
-      last=t; ctx.fillStyle='rgba(8,7,11,.13)'; ctx.fillRect(0,0,width,height);
+      last=t; ctx.fillStyle='rgba(8,5,8,.13)'; ctx.fillRect(0,0,width,height);
       ctx.font='12px "DM Mono",monospace';
       drops.forEach((v,i)=>{
-        ctx.fillStyle='rgba(194,143,185,.72)';
+        ctx.fillStyle='rgba(255, 51, 136, 0.5)';
         ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*19,v*15);
         drops[i]=v*15>height+40?Math.random()*-20:v+.45;
       });
@@ -248,59 +524,146 @@ h1{margin:0;font-size:clamp(19px,4.7vw,27px);font-weight:800;letter-spacing:1.5p
   }
   resize(); addEventListener('resize',resize,{passive:true}); requestAnimationFrame(draw);
 
-  const bio = document.getElementById('bioBackdrop');
+  // ===== МОДАЛЬНЫЕ ОКНА =====
   const games = document.getElementById('gamesBackdrop');
-  const reveal = document.getElementById('reveal');
-  const open = el => { el.classList.add('open'); document.body.style.overflow='hidden'; };
-  const close = el => { el.classList.remove('open'); document.body.style.overflow=''; };
-  document.getElementById('btnBio').addEventListener('click',()=>open(bio));
-  document.getElementById('btnGames').addEventListener('click',()=>open(games));
-  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(document.getElementById(b.dataset.close))));
-  [bio,games].forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)close(backdrop)}));
-  addEventListener('keydown',e=>{if(e.key==='Escape'){close(bio);close(games)}});
-  document.getElementById('decryptBtn').addEventListener('click',()=>{
-    document.getElementById('decryptBtn').style.display='none';
-    document.getElementById('denied').style.display='block';
-    document.getElementById('bioTitle').textContent='ОШИБКА ДОСТУПА';
-    document.getElementById('bioStatus').textContent='БРАНДМАУЭР: АКТИВЕН';
+  const mlbbPage = document.getElementById('mlbbPage');
+
+  const openModal = el => { el.classList.add('open'); document.body.style.overflow='hidden'; };
+  const closeModal = el => { el.classList.remove('open'); document.body.style.overflow=''; };
+
+  document.getElementById('btnGames').addEventListener('click',()=>openModal(games));
+
+  document.querySelectorAll('[data-close]').forEach(b=>{
+    b.addEventListener('click',()=>closeModal(document.getElementById(b.dataset.close)));
   });
+
+  [games].forEach(backdrop=>{
+    backdrop.addEventListener('click', e => { if(e.target === backdrop) closeModal(backdrop); });
+  });
+
+  addEventListener('keydown', e => {
+    if(e.key === 'Escape') {
+      closeModal(games);
+      closeModal(mlbbPage);
+    }
+  });
+
+  // Кнопка Telegram
   document.getElementById('btnDm').addEventListener('click',()=>{
     window.open('https://t.me/Https_Void_link','_blank','noopener,noreferrer');
   });
 
-  // Occasional decorative terminal messages.
-  const terminalLayer=document.getElementById('terminalLayer');
-  const terminalLines=[
-    '<strong>root@void</strong>:~$ initializing_session()',
-    '0x7A // memory_sync ........ <strong>OK</strong>',
+  // ===== СКАЧИВАНИЕ Indexeye.exe =====
+  document.getElementById('btnDownload').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = 'Indexeye.exe';
+    a.download = 'Indexeye.exe';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  // ===== ЛОГИКА СТРАНИЦЫ MLBB =====
+  document.getElementById('btnMlbbPage').addEventListener('click', (e) => {
+    e.preventDefault();
+    closeModal(games);
+    mlbbPage.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  document.getElementById('closeMlbbPage').addEventListener('click', () => {
+    mlbbPage.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  // ===== КОПИРОВАНИЕ ID MLBB =====
+  const mlbbIdElement = document.getElementById('mlbbId');
+  if (mlbbIdElement) {
+    mlbbIdElement.addEventListener('click', () => {
+      const playerId = '633032520';
+      navigator.clipboard.writeText(playerId).then(() => {
+        const originalText = mlbbIdElement.innerHTML;
+        mlbbIdElement.innerHTML = 'Скопировано! ' + '<span style="color:var(--pink)">✓</span>';
+        setTimeout(() => {
+          mlbbIdElement.innerHTML = originalText;
+        }, 1500);
+      }).catch(() => {
+        const tempInput = document.createElement('input');
+        tempInput.value = playerId;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        
+        const originalText = mlbbIdElement.innerHTML;
+        mlbbIdElement.innerHTML = 'Скопировано! ' + '<span style="color:var(--pink)">✓</span>';
+        setTimeout(() => {
+          mlbbIdElement.innerHTML = originalText;
+        }, 1500);
+      });
+    });
+  }
+
+  // ===== ГЛЮЧНЫЙ РАНГ =====
+  const glitchRank = document.getElementById('glitchRank');
+  if (glitchRank) {
+    const glitchChars = 'アイウエオカキクケコサシスセソ0123456789!@#$%^&*';
+    function generateGlitchText() {
+      let text = '44243 ';
+      for (let i = 0; i < 8; i++) {
+        text += glitchChars[Math.floor(Math.random() * glitchChars.length)];
+      }
+      return text;
+    }
+    
+    glitchRank.textContent = generateGlitchText();
+    
+    setInterval(() => {
+      if (document.getElementById('mlbbPage').classList.contains('open')) {
+        glitchRank.textContent = generateGlitchText();
+      }
+    }, 250);
+
+    document.getElementById('btnMlbbPage').addEventListener('click', () => {
+      glitchRank.textContent = generateGlitchText();
+    });
+  }
+
+  // ===== ДЕКОРАТИВНЫЕ ЭФФЕКТЫ =====
+  const terminalLayer = document.getElementById('terminalLayer');
+  const terminalLines = [
+    '<strong style="color:#ff3388">root@void</strong>:~$ initializing_session()',
+    '0x7A // memory_sync ........ <strong style="color:#ff3388">OK</strong>',
     'decrypt --sector /dev/void --silent',
     '[TRACE] user_signature detected',
     'while(true){ observe(); remain_hidden(); }',
     'kernel: phantom process attached',
-    'ACCESS_LEVEL = <strong>UNKNOWN</strong>',
+    'ACCESS_LEVEL = <strong style="color:#ff3388">UNKNOWN</strong>',
     'echo "the signal is still here..."'
   ];
-  function terminalSpawn(){
-    if(document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const node=document.createElement('div');
-    node.className='terminal-pop';
-    node.innerHTML=terminalLines[Math.floor(Math.random()*terminalLines.length)];
-    node.style.left=(4+Math.random()*65)+'%';
-    node.style.top=(10+Math.random()*72)+'%';
-    terminalLayer.appendChild(node);
-    setTimeout(()=>node.remove(),5100);
-  }
-  setTimeout(()=>{terminalSpawn();setInterval(terminalSpawn,8500+Math.random()*5000)},2400);
 
-  // Brief, infrequent eye apparition; decorative only, with no sound or flashing strobe.
-  const eyes=document.getElementById('eyesJumpscare');
-  function eyesAppear(){
-    if(document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    eyes.classList.remove('show'); void eyes.offsetWidth; eyes.classList.add('show');
-    setTimeout(()=>eyes.classList.remove('show'),1250);
-    setTimeout(eyesAppear,26000+Math.random()*24000);
+  function terminalSpawn(){
+    if(document.hidden || reduced) return;
+    const node = document.createElement('div');
+    node.className = 'terminal-pop';
+    node.style.borderColor = 'rgba(255, 51, 136, 0.3)';
+    node.style.color = 'rgba(255, 180, 210, 0.8)';
+    node.innerHTML = terminalLines[Math.floor(Math.random()*terminalLines.length)];
+    node.style.left = (4 + Math.random()*65) + '%';
+    node.style.top = (10 + Math.random()*72) + '%';
+    terminalLayer.appendChild(node);
+    setTimeout(()=>node.remove(), 5100);
   }
-  setTimeout(eyesAppear,14000+Math.random()*12000);
+  setTimeout(()=>{ terminalSpawn(); setInterval(terminalSpawn, 8500 + Math.random()*5000); }, 2400);
+
+  const eyes = document.getElementById('eyesJumpscare');
+  function eyesAppear(){
+    if(document.hidden || reduced) return;
+    eyes.classList.remove('show'); void eyes.offsetWidth; eyes.classList.add('show');
+    setTimeout(()=>eyes.classList.remove('show'), 1250);
+    setTimeout(eyesAppear, 26000 + Math.random()*24000);
+  }
+  setTimeout(eyesAppear, 14000 + Math.random()*12000);
 })();
 </script>
 </body>
